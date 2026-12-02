@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
-ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
+ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:33b9a5ea2c07b4861627ba3440380ca7572ed4ec@sha256:89c31c54daa618af1e47321c87e3997b9f8a4dac358fadd35e0b6ace4ed096cf
 #
 # cilium-envoy from github.com/cilium/proxy
 #
