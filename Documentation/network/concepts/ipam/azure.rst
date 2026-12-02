@@ -298,11 +298,12 @@ addresses. The check to recognize a deficit is performed on two occasions:
 Agents using the multi-pool protocol report an address target in the default
 entry of ``spec.ipam.pools.requested``. The target consists of locally in-use
 addresses, outstanding pending allocation requests, and the
-``spec.ipam.pre-allocate`` buffer. The operator subtracts that buffer to derive
-the effective in-use and pending demand, then applies the configured allocation
-watermarks against the successful addresses on the Azure interfaces. For an
-agent using the legacy CRD allocator, the operator instead obtains usage from
-``status.ipam.used``.
+``spec.ipam.pre-allocate`` buffer, raised to at least
+``spec.ipam.min-allocate``. The operator compares that target, and the
+configured allocation watermarks, against the successful addresses on the
+Azure interfaces. For an agent using the legacy CRD allocator, the operator
+instead obtains usage from ``status.ipam.used`` and adds the
+``spec.ipam.pre-allocate`` buffer itself.
 
 Upon detection of a deficit, the operator schedules pool maintenance for the
 node. During interval-based scans, nodes with the largest deficit are scheduled

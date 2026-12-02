@@ -244,6 +244,9 @@ Added Metrics
 * ``cilium_hive_stop_duration`` was added and reports the hive.Stop method duration.
   Not reported when metrics are handled by a hive (common in cilium-agent and cilium-operator). Disabled by default.
 * ``cilium_hive_populate_duration`` was added and reports the hive.Populate method duration.
+* ``cilium_operator_ipam_requested_ips`` was added and reports the number of IPs
+  requested by each node, including the ``spec.ipam.pre-allocate`` buffer and
+  the ``spec.ipam.min-allocate`` floor.
 
 Changed Metrics
 ###############
@@ -267,7 +270,9 @@ Removed Metrics
 ###############
 
 * ``cilium_agent_bootstrap_seconds`` has been removed. Please use ``cilium_hive_jobs_oneshot_last_run_duration_seconds`` of respective job instead.
-* ``cilium_operator_ipam_ips`` has been removed. Use per-node ``cilium_operator_ipam_available_ips``, ``cilium_operator_ipam_used_ips``, and ``cilium_operator_ipam_needed_ips`` instead.
+* ``cilium_operator_ipam_ips`` has been removed. Use per-node ``cilium_operator_ipam_available_ips``, ``cilium_operator_ipam_requested_ips``, and ``cilium_operator_ipam_needed_ips`` instead.
+* ``cilium_operator_ipam_used_ips`` has been removed. To track the number of IPs in use on a node, use the agent metric ``cilium_ip_addresses`` instead.
+* The ``at-capacity`` category of ``cilium_operator_ipam_nodes`` has been removed. The ``total`` and ``in-deficit`` categories are unchanged.
 * ``cilium_operator_ipam_available_interfaces`` has been removed. Use ``cilium_operator_ipam_interface_candidates`` and ``cilium_operator_ipam_empty_interface_slots`` instead.
 
 Removed CRD Fields
